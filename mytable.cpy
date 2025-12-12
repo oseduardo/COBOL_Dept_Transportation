@@ -1,0 +1,41 @@
+*>***********************************************************
+*>  MFHCODCL OPTIONS:                                          
+*>  DATABASE : DB2DEMO  
+*>  SCHEMA : DEMO      
+*>  TABLE : ITEMS
+*>***********************************************************
+  EXEC SQL DECLARE DEMO.ITEMS TABLE
+  ( ID          INTEGER NOT NULL
+  ,USER_NAME    VARCHAR(128) NOT NULL 
+  ,SEX          CHAR(1) NOT NULL     
+  ,PROD_ID      CHAR(4) 
+  ,QTY_ORDERED  SMALLINT NOT NULL WITH DEFAULT
+  ,QTY_SHIPPED  SMALLINT NOT NULL WITH DEFAULT   
+  ,AMT_EACH     DECIMAL(7, 2) NOT NULL WITH DEFAULT   
+  ,DATE_ENTERED TIMESTAMP NOT NULL WITH DEFAULT 
+  ,DATE_SHIPPED DATE 
+  ,ORDER_NOTES  VARCHAR(560)
+  ) END-EXEC.
+  
+  01 ITEMS-ROW.
+    10 ITEMS-ID PIC S9(09) COMP.
+    10 ITEMS-USER-NAME.
+      49 ITEMS-USER-NAME-LEN PIC S9(04) COMP.
+      49 ITEMS-USER-NAME-TEXT PIC X(128).
+    10 ITEMS-PROD-ID PIC X(4).
+    10 ITEMS-SEX PIC X.
+    10 ITEMS-QTY-ORDERED PIC S9(04) COMP.
+    10 ITEMS-QTY-SHIPPED PIC S9(04) COMP.
+    10 ITEMS-AMT-EACH PIC S9(05)v9(02) COMP-3.
+    10 ITEMS-DATE-ENTERED PIC X(26).
+    10 ITEMS-DATE-SHIPPED PIC X(10).
+    10 ITEMS-ORDER-NOTES.
+      49 ITEMS-ORDER-NOTES-LEN PIC S9(04) COMP.
+      49 ITEMS-ORDER-NOTES-TEXT. 
+*>***********************************************************
+*> COBOL INDICATOR VARIABLES FOR TABLE      
+*>***********************************************************
+ 01 DCLITEMS-NULL. 
+  10 ITEMS-PROD-ID-NULL      PIC S9(04) COMP. 
+  10 ITEMS-DATE-SHIPPED-NULL PIC S9(04) COMP. 
+  10 ITEMS-ITEM-NOTES-NULL   PIC S9(04) COMP.      
